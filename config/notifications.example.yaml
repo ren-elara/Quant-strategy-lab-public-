@@ -1,0 +1,11 @@
+# The console transport is implemented. Webhook and Telegram are placeholders.
+transports:
+  console:
+    enabled: true
+  webhook:
+    enabled: false
+    url_env: SIGNAL_WEBHOOK_URL
+  telegram:
+    enabled: false
+    token_env: TELEGRAM_BOT_TOKEN
+    chat_id_env: TELEGRAM_CHAT_ID

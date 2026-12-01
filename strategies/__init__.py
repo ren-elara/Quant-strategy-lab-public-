@@ -1,0 +1,1 @@
+"""Strategy plugins expose ``build_signal(df)`` and ``PARAMETERS``."""

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "legacy_rolling_assets": ["BTC", "ETH"],
+  "history_assets": ["BTC", "PAXG"],
+  "research_window": {"start": "2024-11-01T00:00:00Z", "end": "2026-11-01T00:00:00Z", "november_extension_end": "2026-12-01T00:00:00Z"},
+  "assets": {
+    "BTC": {
+      "spot": {"venue": "Binance", "instrument": "BTC-USDT", "symbol": "BTCUSDT", "archive_base": "https://data.binance.vision/data/spot", "interval": "1m", "providers": ["archive", "coinbase", "okx", "kraken"]},
+      "symbols": {"coinbase_usdt": "BTC-USDT", "coinbase_usd": "BTC-USD", "okx": "BTC-USDT", "kraken": "XBTUSDT"},
+      "perpetual": {"venue": "Binance USD-M", "symbol": "BTCUSDT", "interval": "1h", "klines_endpoint": "https://fapi.binance.com/fapi/v1/klines", "funding_endpoint": "https://fapi.binance.com/fapi/v1/fundingRate"},
+      "intervals": {"1m": 1, "15m": 15, "1h": 60, "4h": 240},
+      "validation": {"timezone": "UTC", "complete_grid": true, "positive_ohlc": true, "nonnegative_volume": true, "finite_ohlcv": true, "valid_candle_ranges": true, "allow_zero_volume": true},
+      "warnings": []
+    },
+    "PAXG": {
+      "spot": {"venue": "Binance", "instrument": "PAXG-USDT", "symbol": "PAXGUSDT", "archive_base": "https://data.binance.vision/data/spot", "interval": "1m", "providers": ["archive"]},
+      "symbols": {"coinbase_usdt": "PAXG-USDT", "coinbase_usd": "PAXG-USD", "okx": "PAXG-USDT", "kraken": "PAXGUSDT"},
+      "perpetual": {"venue": "Binance USD-M", "symbol": "PAXGUSDT", "interval": "1h", "klines_endpoint": "https://fapi.binance.com/fapi/v1/klines", "funding_endpoint": "https://fapi.binance.com/fapi/v1/fundingRate"},
+      "intervals": {"1m": 1, "15m": 15, "1h": 60, "4h": 240},
+      "validation": {"timezone": "UTC", "complete_grid": true, "positive_ohlc": true, "nonnegative_volume": true, "finite_ohlcv": true, "valid_candle_ranges": true, "allow_zero_volume": true},
+      "warnings": [
+        "PAXG is a traded token, not a physical-gold price feed. Premium/discount to physical gold and USDT/USD basis are unmeasured without independent synchronized reference prices.",
+        "Treat PAXG as thinner than BTC for execution risk: thin pairs may have wide spreads, low depth, zero-volume bars, partial fills and market impact. OHLCV cannot measure bid/ask spreads or order-book capacity; relative liquidity has not been measured in this run.",
+        "BTC fee/slippage scenarios are diagnostic assumptions, not calibrated PAXG execution costs. Physical-gold market closures do not close the crypto venue; do not forward-fill missing candles.",
+        "Perpetual listing dates, funding cadence changes and historical market availability must be established by validated observations; unavailable prelisting history must not be fabricated."
+      ]
+    },
+    "ETH": {
+      "spot": {"venue": "Binance", "instrument": "ETH-USDT", "symbol": "ETHUSDT", "archive_base": "https://data.binance.vision/data/spot", "interval": "1m", "providers": ["archive", "coinbase", "okx", "kraken"]},
+      "symbols": {"coinbase_usdt": "ETH-USDT", "coinbase_usd": "ETH-USD", "okx": "ETH-USDT", "kraken": "ETHUSDT"},
+      "intervals": {"1m": 1, "15m": 15, "1h": 60, "4h": 240},
+      "validation": {"timezone": "UTC", "complete_grid": true, "positive_ohlc": true, "nonnegative_volume": true, "finite_ohlcv": true, "valid_candle_ranges": true, "allow_zero_volume": true},
+      "warnings": []
+    }
+  }
+}

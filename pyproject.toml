@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-strategy-lab"
+version = "1.0.0"
+description = "Causal modular crypto strategy research and walk-forward benchmarks"
+requires-python = ">=3.12"
+dependencies = ["backtesting", "pandas", "numpy", "requests", "PyYAML"]
+
+[project.scripts]
+quant-paper = "bot.paper:main"
+
+[project.optional-dependencies]
+test = ["pytest", "build"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backtest*", "bot*", "config*", "dashboard*", "data*", "indicators*", "portfolio*", "pricing*", "research*", "strategies*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+config = ["*.md", "*.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

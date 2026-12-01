@@ -1,0 +1,14 @@
+# Versioned exchange boundary design. Values below are environment-variable
+# names only; never place credentials in this file.
+schema_version: 1
+venue: binance
+auto_trading_enabled: false
+dry_run: true
+daily_loss_limit_usd: 500
+credentials:
+  read_only:
+    api_key_env: BINANCE_READ_ONLY_API_KEY
+    api_secret_env: BINANCE_READ_ONLY_API_SECRET
+  trade:
+    api_key_env: BINANCE_TRADE_API_KEY
+    api_secret_env: BINANCE_TRADE_API_SECRET

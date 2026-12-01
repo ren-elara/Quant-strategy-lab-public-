@@ -1,0 +1,11 @@
+# Runtime-only paper observer settings. Every key is validated by config/schema.py.
+runtime:
+  poll_seconds: 30
+  stale_after_seconds: 120
+  reconnect_initial_seconds: 1
+  reconnect_max_seconds: 60
+  warmup_cycles: 1
+  signal_balance_usd: 100000
+  heartbeat_filename: heartbeat.json
+  metrics_filename: metrics.json
+  log_filename: telemetry.jsonl
